@@ -187,6 +187,60 @@ h1 {
   font-size: 0.875rem;
 }
 
+.stat-editable {
+  position: relative;
+}
+
+.stat-edit-button {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  border: 0;
+  background: transparent;
+  color: #a78bfa;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.total-editor {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: rgba(17, 24, 39, 0.58);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.total-editor-controls {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto auto;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.total-input {
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 0 12px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-editor-controls .button {
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+}
+
 .reset-button {
   display: block;
   margin: 16px auto 0;
@@ -438,6 +492,14 @@ body.overlay-mode .button span:first-child {
   .app {
     width: min(100% - 24px, 680px);
     padding-top: 20px;
+  }
+
+  .total-editor-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .total-input {
+    grid-column: 1 / -1;
   }
 
   .controls {

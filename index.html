@@ -52,11 +52,41 @@
           <span class="stat-value" id="session-count">0</span>
           <span class="stat-label" data-i18n="thisSession">В этой сессии</span>
         </div>
-        <div class="stat">
+        <div class="stat stat-editable">
           <span class="stat-value" id="total-count">0</span>
           <span class="stat-label" data-i18n="allTime">Всего</span>
+          <button
+            id="edit-total-button"
+            class="stat-edit-button"
+            type="button"
+            data-i18n="editTotal"
+          >
+            Изменить
+          </button>
         </div>
       </section>
+
+      <form id="total-editor" class="total-editor" hidden>
+        <label for="total-input" data-i18n="totalLabel">
+          Общее количество сундуков
+        </label>
+        <div class="total-editor-controls">
+          <input
+            id="total-input"
+            class="total-input"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+          />
+          <button id="save-total-button" class="button button-primary" type="submit">
+            <span data-i18n="saveTotal">Сохранить</span>
+          </button>
+          <button id="cancel-total-button" class="button button-secondary" type="button">
+            <span data-i18n="cancelEdit">Отмена</span>
+          </button>
+        </div>
+      </form>
 
       <section class="audio-panel" aria-label="Automatic chest counting">
         <div class="audio-heading">

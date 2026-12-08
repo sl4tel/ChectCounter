@@ -7,6 +7,12 @@ const translations = {
     increment: "Найден сундук",
     thisSession: "В этой сессии",
     allTime: "Всего",
+    editTotal: "Изменить",
+    totalLabel: "Общее количество сундуков",
+    saveTotal: "Сохранить",
+    cancelEdit: "Отмена",
+    totalUpdated: "Общее количество изменено",
+    invalidTotal: "Введите целое число не меньше 0",
     reset: "Сбросить счёт",
     resetDone: "Счёт сброшен",
     languageLabel: "Switch to English",
@@ -41,6 +47,12 @@ const translations = {
     increment: "Chest found",
     thisSession: "This session",
     allTime: "All time",
+    editTotal: "Edit",
+    totalLabel: "Total chest count",
+    saveTotal: "Save",
+    cancelEdit: "Cancel",
+    totalUpdated: "Total chest count updated",
+    invalidTotal: "Enter a whole number of 0 or more",
     reset: "Reset counter",
     resetDone: "Counter reset",
     languageLabel: "Переключить на русский",
@@ -100,6 +112,10 @@ const visualStatus = document.querySelector("#visual-status");
 const visualLevelBar = document.querySelector("#visual-level-bar");
 const screenVideo = document.querySelector("#screen-video");
 const screenCanvas = document.querySelector("#screen-canvas");
+const editTotalButton = document.querySelector("#edit-total-button");
+const totalEditor = document.querySelector("#total-editor");
+const totalInput = document.querySelector("#total-input");
+const cancelTotalButton = document.querySelector("#cancel-total-button");
 
 let audioContext;
 let microphoneStream;
@@ -469,6 +485,40 @@ function resetCounter() {
 }
 
 document.querySelector("#reset-button").addEventListener("click", resetCounter);
+
+editTotalButton.addEventListener("click", () => {
+  totalInput.value = String(totalCount);
+  totalEditor.hidden = false;
+  totalInput.focus();
+  totalInput.select();
+});
+
+cancelTotalButton.addEventListener("click", () => {
+  totalEditor.hidden = true;
+  editTotalButton.focus();
+});
+
+totalEditor.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = Number(totalInput.value);
+
+  if (
+    !Number.isSafeInteger(value) ||
+    value < 0 ||
+    totalInput.value.trim() === ""
+  ) {
+    showToast(translations[language].invalidTotal);
+    totalInput.focus();
+    return;
+  }
+
+  totalCount = value;
+  saveState();
+  render();
+  totalEditor.hidden = true;
+  showToast(translations[language].totalUpdated);
+  editTotalButton.focus();
+});
 
 window.addEventListener("keydown", (event) => {
   if (

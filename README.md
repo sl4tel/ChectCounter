@@ -18,6 +18,10 @@ Then open `http://localhost:8000`.
 
 The counter and language preference are saved in browser local storage.
 
+The all-time chest total can be changed manually: select **Изменить** / **Edit**
+beside **Всего** / **All time**, enter the desired whole number, then select
+**Сохранить** / **Save**.
+
 ## Keyboard shortcuts
 
 While the app or overlay window is active:
